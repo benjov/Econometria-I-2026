@@ -180,6 +180,7 @@ y sobre los datos de ese tema. El calendario sugerido está en el
 | Taller_07_Pandas_Columnas_y_Datos_Faltantes | [Abrir en Colab](https://colab.research.google.com/drive/1xbqhJJijuS8PkMYSLauZECikNSkgnTer?usp=sharing) |
 | Taller_08_Pandas_Agrupar_y_Comparar | [Abrir en Colab]https://colab.research.google.com/drive/1ENZ8p3S6n6Q2x0yvVX2nFXD_KRLZbhji?usp=sharing|
 | Quiz Repaso General | [Resolver Quiz](https://laboratoriodeiaparanosotras.my.canva.site/quiz-interactivo-de-econometr-a-i) |
+| Notebook repaso |[Resolver Quiz] https://colab.research.google.com/drive/1QCZH3RYr_xa8_ijKdPHOwEeNEtaotf3x?usp=sharing |
 ## Clases: Ejercicios y aplicaciones con Python
 ### Profesor Omar Alfaro
 ---
