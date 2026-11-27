@@ -85,6 +85,14 @@ Los cuadros y figuras se escriben en `resultados/`.
 Lista de verificación de `05_Reproducibilidad/lista_de_verificacion.md`: **recorrida y
 adjunta**.
 
+## Contribuciones
+
+| Integrante | Qué hizo |
+|---|---|
+| [nombre 1] | [p. ej., limpieza de datos, estimación principal, verificación] |
+| [nombre 2] | |
+| [nombre 3] | |
+
 ## Referencias
 
 > [Sólo las que se consultaron de verdad. Cada una verificada contra la fuente.]

@@ -33,11 +33,15 @@ constantemente, pero el contenido es propio de esta carpeta.
 | 6–7 | Datos panel, `Clase_04` | `07_Datos_y_visualizacion` | 4.b |
 | 9–10 | Elección binaria, `Clase_05` | `02_Depurar` *(bugs 01 y 03)* | 4.c |
 | 9–10 | Elección binaria, `Clase_05` | `04_Verificar_resultados` *(catálogo)* | 4.d |
-| 12–13 | Diferencia en diferencias, `Clase_11` | `04_Verificar_resultados` *(réplica)* | 4.d |
-| 12–13 | Diferencia en diferencias, `Clase_11` | `05_Reproducibilidad` | 4.d |
-| 14 en adelante | — | `06_Proyecto_final` | 4.e |
+| antes del proyecto | Card y Krueger como MCO con interacción | `04_Verificar_resultados` *(réplica)* | 4.d |
+| antes del proyecto | Card y Krueger como MCO con interacción | `05_Reproducibilidad` | 4.d |
+| 14 en adelante | — | [`Proyecto_Final/`](../Proyecto_Final/), en la raíz del repositorio | 4.e |
 
-Las semanas son orientativas y se ajustan al avance real del curso.
+Las semanas son orientativas y se ajustan al avance real del curso. En el semestre 2027-I el curso
+llega hasta truncamiento y censura, así que diferencia en diferencias no se ve en clase; las dos
+actividades que usan Card y Krueger (1994) se pueden hacer igual, porque el estimador 2×2 es una
+regresión por MCO con una interacción, y conviene hacerlas **antes del proyecto final**, cuya rúbrica
+exige verificación y reproducibilidad.
 
 ## Las actividades
 
@@ -49,8 +53,11 @@ Las semanas son orientativas y se ajustan al avance real del curso.
 | [`03_Explicar_y_optimizar/`](03_Explicar_y_optimizar/) | Explicar 2SLS matricial; medir antes de optimizar | `Clase_02`, `04` |
 | [`04_Verificar_resultados/`](04_Verificar_resultados/) | Réplica de Card y Krueger (1994) y catálogo de errores que no fallan | `Clase_11`, `04`, `05` |
 | [`05_Reproducibilidad/`](05_Reproducibilidad/) | Semillas, ambiente declarado y la lista de verificación de entrega | `Clase_11` |
-| [`06_Proyecto_final/`](06_Proyecto_final/) | Guía, rúbrica y plantilla de repositorio | — |
 | [`07_Datos_y_visualizacion/`](07_Datos_y_visualizacion/) | Del archivo crudo al cuadro y la figura que se entregan | `Clase_04` |
+
+La guía, la rúbrica y la plantilla del **proyecto final** están en
+[`Proyecto_Final/`](../Proyecto_Final/), al mismo nivel que `Tarea_Examen/`: el
+proyecto es una evaluación del curso completo, no una actividad de esta unidad.
 
 ## Requisitos
 
@@ -75,7 +82,7 @@ Los de `02_Depurar` terminan con una celda vacía donde va la corrección del al
 
 ## El hilo conductor
 
-Las ocho actividades sostienen una sola tesis, que conviene enunciar de una vez:
+Las siete actividades sostienen una sola tesis, que conviene enunciar de una vez:
 
 > **Un asistente de IA es un buen programador y no es economista.** Escribe código
 > correcto con facilidad. No sabe qué signo espera la teoría, ni a qué nivel se agrupan

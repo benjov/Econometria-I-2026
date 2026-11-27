@@ -32,7 +32,7 @@ tu propia máquina:
   web de GitHub: los datos quedan junto a cada cuaderno y las rutas relativas
   funcionan sin ajustes.
 - **Un ambiente declarado.** `requirements.txt` está en la raíz de esta carpeta.
-  Para el proyecto final, ver la plantilla en `06_Proyecto_final/plantilla/`, donde las
+  Para el proyecto final, ver la plantilla en `Proyecto_Final/plantilla/`, en la raíz del repositorio, donde las
   versiones van fijadas con `==` y no con `>=`.
 - **Reiniciar el kernel y correr todo** antes de dar un cuaderno por terminado.
 
