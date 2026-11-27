@@ -135,7 +135,7 @@ probit desde cero, y es un buen punto de partida si se quisiera un cuaderno dedi
 | Carpeta | Temario | Estado |
 |---|---|---|
 | `Clase_00_IntroduccionPython/` `[I]` | 4.a, 4.b | Fundamentos del lenguaje *(ver arriba: se cubre al inicio del semestre)* |
-| `Clase_15_CodigoAsistidoPorIA/` `[I]` | 4.b, 4.c, 4.d, 4.e | Ocho actividades transversales, en cuadernos ejecutados |
+| `Clase_15_CodigoAsistidoPorIA/` `[I]` | 4.b, 4.c, 4.d | Siete actividades transversales, en cuadernos ejecutados |
 
 Esta unidad **no se imparte como bloque**: son 4.5 semanas que se reparten a lo largo del
 semestre, haciendo cada actividad la semana en que se cubre el tema econométrico correspondiente
@@ -150,8 +150,10 @@ y sobre los datos de ese tema. El calendario sugerido está en el
 | `03_Explicar_y_optimizar` | `Clase_02` y `Clase_04` | 4.c |
 | `04_Verificar_resultados` | `Clase_11` y `Clase_05` | 4.d |
 | `05_Reproducibilidad` | `Clase_11` | 4.d |
-| `06_Proyecto_final` | últimas semanas | 4.e |
 | `07_Datos_y_visualizacion` | `Clase_04` | 4.b |
+
+El proyecto final (4.e) ya no forma parte de esta carpeta: está en [`Proyecto_Final/`](Proyecto_Final/),
+al mismo nivel que `Tarea_Examen/`.
 
 
 ## Clases Prácticas con Python
@@ -231,7 +233,7 @@ Contrastando el temario oficial (`Notas/Programa_Econometria_I.pdf`) inciso por 
 | 4 | b | pandas, numpy, matplotlib, seaborn | — | `Clase_00`, `Clase_15/07` | Cubierto |
 | 4 | c | IA generativa para escribir, depurar y explicar código | — | `Clase_15/01`, `02`, `03` | Cubierto |
 | 4 | d | Uso responsable de IA: verificación, reproducibilidad | — | `Clase_15/04`, `05` | Cubierto |
-| 4 | e | Proyectos aplicados: repositorios, notebooks reproducibles | — | `Clase_15/06` | Cubierto |
+| 4 | e | Proyectos aplicados: repositorios, notebooks reproducibles | — | `Proyecto_Final/` | Cubierto |
 
 **Resumen: los 21 incisos del temario están cubiertos.** De ellos, 19 tienen cuaderno propio,
 1 es sólo teoría (1.a, los DAG) y 1 se trabaja de forma transversal en seis cuadernos distintos
@@ -278,15 +280,21 @@ dejan impreso en la salida. Es la práctica que la unidad 4 busca instalar:
 |---|---|---|
 | Primer examen parcial (presencial) | 15 % | 26 de septiembre de 2026 |
 | Tarea-examen, en lugar del segundo parcial | 15 % | Se publica el 17 de noviembre; entrega el 22 de noviembre de 2026 |
-| Proyecto final en equipo (2 a 3 personas) | 40 % | 20 de diciembre de 2026 (lineamientos: 23 de noviembre) |
+| Proyecto final en equipo (2 a 3 personas) | 40 % | 20 de diciembre de 2026 ([lineamientos](Proyecto_Final/README.md) y [rúbrica](Proyecto_Final/RUBRICA.md)) |
 | Ejercicios a lo largo del semestre | 30 % | Pendientes: 29 de noviembre de 2026 |
 
 Calendario ajustado en noviembre de 2026, tras la consulta al grupo durante el paro. La tarea-examen
-vive en la carpeta `Tarea_Examen/` y sustituye la calificación del primer parcial a quien no lo
+vive en la carpeta [`Tarea_Examen/`](Tarea_Examen/) y sustituye la calificación del primer parcial a quien no lo
 presentó o a quien obtenga en ella una calificación mayor; quien no pueda entregarla el 22 de
-noviembre puede pedir una versión equivalente con entrega el 6 de diciembre. Los ejercicios
+noviembre puede pedir una versión equivalente, que se publica el martes 1 de diciembre por la tarde y se entrega el 6 de diciembre. Los ejercicios
 pendientes son los quizzes de Python de la sección «Clases Prácticas con Python» y el ejercicio de
 la Clase 01. Las Notas de Clase incluyen ejercicios al final de cada capítulo.
+
+**Alcance del semestre.** Por el ajuste de calendario, el curso llega hasta **truncamiento y
+censura** (Notas, caps. 1 a 8, sin la corrección de Heckman). Selección de muestra, duración,
+diferencia en diferencias y control sintético (`Clase_09`, `11`, `12` y `13`) quedan como material de
+consulta. El proyecto final, con su guía, su [rúbrica](Proyecto_Final/RUBRICA.md) y la plantilla de
+repositorio, está en [`Proyecto_Final/`](Proyecto_Final/) y debe resolverse con los métodos vistos.
 
 ## Bibliografía
 

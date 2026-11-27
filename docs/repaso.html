@@ -138,6 +138,9 @@
   .panel { top: calc(var(--alto-barras) + .6rem); max-height: calc(100vh - var(--alto-barras) - 1.6rem); }
 
   .ficha-tema.proximo { border-style: dashed; box-shadow: none; }
+  .ruta a.fuera { border-style: dotted; color: var(--tinta-suave); background: transparent; opacity: .7; }
+  .ficha-tema.fuera { border-style: dotted; box-shadow: none; opacity: .85; }
+  .ruta-clave i.f { border-style: dotted; }
   .ficha-tema .viene { font-size: .88em; }
   .ficha-tema .puente { border-left: 3px solid var(--azul); padding-left: .7rem; }
   .sello { font-family: var(--sans); font-size: .7em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -157,10 +160,10 @@
 <nav class="ruta" aria-label="Temas del curso"><div class="ruta-int">
   <div class="ruta-grupo"><span class="ruta-u">U1</span><a href="#t-dag">DAG</a><a href="#t-mco">MCO</a><a href="#t-vi">VI</a><a href="#t-mcg">MCG</a></div>
   <div class="ruta-grupo"><span class="ruta-u">U2</span><a href="#t-sistemas">Sistemas</a><a href="#t-sur">SUR</a><a href="#t-panel">Panel</a></div>
-  <div class="ruta-grupo"><span class="ruta-u">U3</span><a href="#mv">Máx. verosimilitud</a><a href="#binaria">Binaria</a><a href="#multinomial">Multinomial</a><a href="#ordenada">Ordenada</a><a href="#conteo">Conteo</a><a href="#censura" class="proximo" title="Próximamente">Censura y truncamiento</a><a href="#seleccion" class="proximo" title="Próximamente">Selección</a><a href="#duracion" class="proximo" title="Próximamente">Duración</a><a href="#did" class="proximo" title="Próximamente">Dif. en dif.</a><a href="#sintetico" class="proximo" title="Próximamente">Control sintético</a></div>
-  <div class="ruta-grupo"><span class="ruta-u">U4</span><a href="#ia" class="proximo" title="Próximamente">Código con IA</a></div>
+  <div class="ruta-grupo"><span class="ruta-u">U3</span><a href="#mv">Máx. verosimilitud</a><a href="#binaria">Binaria</a><a href="#multinomial">Multinomial</a><a href="#ordenada">Ordenada</a><a href="#conteo">Conteo</a><a href="#censura" class="proximo" title="En curso">Censura y truncamiento</a><a href="#seleccion" class="fuera" title="Para consulta: no se verá este semestre">Selección</a><a href="#duracion" class="fuera" title="Para consulta: no se verá este semestre">Duración</a><a href="#did" class="fuera" title="Para consulta: no se verá este semestre">Dif. en dif.</a><a href="#sintetico" class="fuera" title="Para consulta: no se verá este semestre">Control sintético</a></div>
+  <div class="ruta-grupo"><span class="ruta-u">U4</span><a href="#ia" class="proximo" title="En curso, transversal">Código con IA</a></div>
   <div class="ruta-grupo"><span class="ruta-u">Repaso</span><a href="#cierre">Errores</a><a href="#autoevaluacion">Autoevaluación</a></div>
-  <span class="ruta-clave"><i></i>visto<i class="p"></i>lo que viene</span>
+  <span class="ruta-clave"><i></i>visto<i class="p"></i>en curso<i class="f"></i>consulta</span>
 </div></nav>
 
 <div class="envoltura">
@@ -176,8 +179,9 @@
       una probabilidad o un conteo esperado y lo estimamos por máxima verosimilitud. Esta página
       recorre el camino en una hora y queda como material de estudio: cada estación tiene sus
       fórmulas clave, el error más común y preguntas para comprobar lo aprendido. La barra de temas
-      de arriba recorre el temario completo: los temas con borde punteado son los que vienen, y
-      sirven de mapa para el resto del semestre.
+      de arriba recorre el temario completo: con borde de guiones, lo que estamos viendo (censura y
+      truncamiento); con borde punteado y más tenue, lo que queda para consulta porque el semestre no
+      alcanza a cubrirlo.
     </p>
 
     <ol class="agenda">
@@ -190,7 +194,7 @@
       <li><a href="#ordenada"><span class="min">41 – 49 min</span><span class="tit">Respuesta ordenada</span></a></li>
       <li><a href="#conteo"><span class="min">49 – 57 min</span><span class="tit">Modelos de conteo: Poisson</span></a></li>
       <li><a href="#cierre"><span class="min">57 – 60 min</span><span class="tit">Errores frecuentes y lo que sigue</span></a></li>
-      <li><a href="#viene"><span class="min">después</span><span class="tit">Hacia dónde vamos: censura, selección, duración, DiD…</span></a></li>
+      <li><a href="#viene"><span class="min">después</span><span class="tit">Lo que sigue: censura y truncamiento; temas de consulta</span></a></li>
     </ol>
   </header>
 
@@ -218,9 +222,9 @@
           <tr><td>Nominal, J + 1 opciones</td><td>Escuela, casa o trabajo (Keane y Wolpin)</td><td>P(y = j | x)</td><td>Logit multinomial (MV)</td><td>β<sub>j</sub> mueve los momios de j frente a la base, <strong>no</strong> P(y = j)</td></tr>
           <tr><td>Ordenada</td><td>Clasificación de videojuegos</td><td>P(y = j | x) con umbrales</td><td>Logit / Probit ordinal (MV)</td><td>El signo sólo es claro en las categorías extremas</td></tr>
           <tr><td>Conteo (0, 1, 2, …)</td><td>Número de hijos (FERTIL2)</td><td>𝔼[y | x] = exp(xβ)</td><td>Poisson (MV o cuasi-MV)</td><td>Semielasticidad: 100·β % por unidad de x</td></tr>
-          <tr class="futuro"><td>Censurada (masa en 0) <span class="sello">próximo</span></td><td>Gasto en gas LP; horas de Mroz</td><td>y = máx(0, y*)</td><td>Tobit (MV)</td><td>β mueve la latente; el efecto sobre y es otro</td></tr>
-          <tr class="futuro"><td>Observada sólo para algunos <span class="sello">próximo</span></td><td>Salario de quien trabaja</td><td>𝔼[y | x, s = 1]</td><td>Heckman (probit + MCO o MV)</td><td>β, una vez corregida la selección</td></tr>
-          <tr class="futuro"><td>Tiempo hasta un evento <span class="sello">próximo</span></td><td>Afiliación sindical (NLSY)</td><td>Riesgo h(t | x)</td><td>Cox, Weibull (MV)</td><td>Semielasticidad del riesgo</td></tr>
+          <tr class="futuro"><td>Censurada (masa en 0) <span class="sello">en curso</span></td><td>Gasto en gas LP; horas de Mroz</td><td>y = máx(0, y*)</td><td>Tobit (MV)</td><td>β mueve la latente; el efecto sobre y es otro</td></tr>
+          <tr class="futuro"><td>Observada sólo para algunos <span class="sello">consulta</span></td><td>Salario de quien trabaja</td><td>𝔼[y | x, s = 1]</td><td>Heckman (probit + MCO o MV)</td><td>β, una vez corregida la selección</td></tr>
+          <tr class="futuro"><td>Tiempo hasta un evento <span class="sello">consulta</span></td><td>Afiliación sindical (NLSY)</td><td>Riesgo h(t | x)</td><td>Cox, Weibull (MV)</td><td>Semielasticidad del riesgo</td></tr>
         </tbody>
       </table>
     </div>
@@ -981,8 +985,9 @@
           práctica, con datos personalizados por número de cuenta.</p>
         <p><strong>Ejercicios pendientes:</strong> quizzes de Python y el ejercicio de la Clase 01, a más
           tardar el domingo 29 de noviembre.</p>
-        <p><strong>Proyecto final:</strong> lineamientos el lunes 23 de noviembre; entrega el domingo 20
-          de diciembre.</p>
+        <p><strong>Proyecto final:</strong> entrega el domingo 20 de diciembre, con los métodos vistos
+          hasta truncamiento y censura. Guía y rúbrica en
+          <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final"><code>Proyecto_Final/</code></a>.</p>
       </div>
       <div class="glosa" style="margin-top:0">
         <h4>Cómo estudiar con esta página</h4>
@@ -998,18 +1003,19 @@
 
   <!-- ===================================================================== -->
   <section class="seccion" id="viene">
-    <div class="estacion-cabeza"><h2>Hacia dónde vamos</h2><span class="reloj">para después de la clase</span></div>
+    <div class="estacion-cabeza"><h2>Lo que sigue y lo que queda para consulta</h2><span class="reloj">para después de la clase</span></div>
     <p class="entrada">
-      Lo que falta del semestre no es un tema nuevo cada vez: casi todo se arma con piezas que ya
-      tenemos. Los tres primeros modelos son máxima verosimilitud con una <em>y</em> que se observa
-      sólo en parte; los dos diseños causales son datos panel con una pregunta de política; y la
-      unidad de código con IA corre de fondo desde el principio. Cada ficha dice qué pregunta resuelve,
-      su fórmula central, <strong>con qué de lo visto se conecta</strong> y dónde está el material.
+      Por el ajuste de calendario, el semestre llega hasta <strong>truncamiento y censura</strong>
+      (Notas, cap. 8, sin la corrección de Heckman). Las demás fichas —selección, duración, diferencia
+      en diferencias y control sintético— quedan como <strong>material de consulta</strong>: no se verán
+      en clase ni se piden en las evaluaciones, pero se arman con piezas que ya tenemos y el material
+      está completo en las notas y los cuadernos. Cada ficha dice qué pregunta resuelve, su fórmula
+      central, <strong>con qué de lo visto se conecta</strong> y dónde está el material.
     </p>
 
     <div class="tarjetas-repaso">
       <article class="ficha-tema proximo" id="censura">
-        <span class="etq">Unidad 3 · Notas, cap. 8 <span class="sello">próximo</span></span>
+        <span class="etq">Unidad 3 · Notas, cap. 8 <span class="sello">en curso</span></span>
         <h3>Censura y truncamiento: Tobit</h3>
         <p><strong>La pregunta:</strong> ¿cómo modelar una <em>y</em> con una masa de ceros, como el gasto
           en gas de los hogares que no lo compran, o las horas de quien no trabaja?</p>
@@ -1024,8 +1030,8 @@
         <p class="ligas">Cuaderno: <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_10_TruncamientoYCensura"><code>Clase_10_TruncamientoYCensura</code></a> (gas LP; Mroz)</p>
       </article>
 
-      <article class="ficha-tema proximo" id="seleccion">
-        <span class="etq">Unidad 3 · Notas, cap. 8 <span class="sello">próximo</span></span>
+      <article class="ficha-tema fuera" id="seleccion">
+        <span class="etq">Unidad 3 · Notas, cap. 8 <span class="sello">consulta</span></span>
         <h3>Selección de muestra: Heckman</h3>
         <p><strong>La pregunta:</strong> el salario sólo se observa para quien trabaja. ¿Qué estima MCO en
           esa muestra, y cómo se corrige?</p>
@@ -1040,8 +1046,8 @@
         <p class="ligas">Cuaderno: <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_09_SeleccionDeMuestra"><code>Clase_09_SeleccionDeMuestra</code></a> (salarios de mujeres)</p>
       </article>
 
-      <article class="ficha-tema proximo" id="duracion">
-        <span class="etq">Unidad 3 · Notas, cap. 10 <span class="sello">próximo</span></span>
+      <article class="ficha-tema fuera" id="duracion">
+        <span class="etq">Unidad 3 · Notas, cap. 10 <span class="sello">consulta</span></span>
         <h3>Modelos de duración</h3>
         <p><strong>La pregunta:</strong> ¿cuánto tarda algo en ocurrir (encontrar empleo, afiliarse a un
           sindicato), cuando muchas historias terminan antes de que ocurra?</p>
@@ -1057,8 +1063,8 @@
         <p class="ligas">Cuaderno: <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_13_ModelosDeDuracion"><code>Clase_13_ModelosDeDuracion</code></a> (Kaplan-Meier, Weibull, Cox)</p>
       </article>
 
-      <article class="ficha-tema proximo" id="did">
-        <span class="etq">Unidad 3 · Notas, cap. 9 <span class="sello">próximo</span></span>
+      <article class="ficha-tema fuera" id="did">
+        <span class="etq">Unidad 3 · Notas, cap. 9 <span class="sello">consulta</span></span>
         <h3>Diferencia en diferencias</h3>
         <p><strong>La pregunta:</strong> ¿qué efecto tuvo una política que llegó a unos y no a otros, por
           ejemplo, el alza del salario mínimo en Nueva Jersey sobre el empleo?</p>
@@ -1074,8 +1080,8 @@
           Simulador: <a href="sim/did.html">Dif. en dif.</a></p>
       </article>
 
-      <article class="ficha-tema proximo" id="sintetico">
-        <span class="etq">Unidad 3 · Notas, cap. 9 <span class="sello">próximo</span></span>
+      <article class="ficha-tema fuera" id="sintetico">
+        <span class="etq">Unidad 3 · Notas, cap. 9 <span class="sello">consulta</span></span>
         <h3>Control sintético</h3>
         <p><strong>La pregunta:</strong> si sólo una unidad recibió la política (California y su impuesto
           al tabaco), ¿contra qué se compara?</p>
@@ -1102,7 +1108,7 @@
         <p class="trampa"><strong>Trampa:</strong> pedirle al asistente la respuesta en lugar de la
           explicación. Y no fijar semilla ni versiones: un resultado que no se reproduce no está verificado.</p>
         <p class="ligas">Actividades: <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_15_CodigoAsistidoPorIA"><code>Clase_15_CodigoAsistidoPorIA</code></a> ·
-          proyecto final: lineamientos el 23 de noviembre</p>
+          <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final">proyecto final</a>: guía y rúbrica</p>
       </article>
     </div>
   </section>
@@ -1125,7 +1131,8 @@
       Notas de Clase, caps. 1 a 7. Cuadernos: <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_06_LogitMultinomial">Clase_06_LogitMultinomial</a>
       (Keane y Wolpin, 1997), <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_07_LogitOrdinal">Clase_07_LogitOrdinal</a> y
       <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_08_ModelosDeConteo">Clase_08_ModelosDeConteo</a> (FERTIL2).
-      Los temas que vienen están en los caps. 8 a 10 y en <code>Clase_09</code> a <code>Clase_15</code>.
+      Censura y truncamiento: cap. 8 y <code>Clase_10</code>. Los temas de consulta están en los caps. 8 a 10 y en
+      <code>Clase_09</code>, <code>Clase_11</code> a <code>Clase_13</code>; el código con IA, en <code>Clase_15</code>.
       Todas las cifras de los simuladores se calculan en el navegador.
     </p>
   </footer>

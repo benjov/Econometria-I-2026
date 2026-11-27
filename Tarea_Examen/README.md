@@ -10,10 +10,24 @@ Sustituye al examen presencial, como se acordó en la consulta al grupo. Cubre t
 | Publicación | martes 17 de noviembre de 2026, al terminar la clase de repaso |
 | **Entrega** | **domingo 22 de noviembre de 2026, 23:59 h** |
 | Pedir la versión equivalente | a más tardar el domingo 22 de noviembre |
+| **Publicación de la versión equivalente** | **martes 1 de diciembre de 2026, por la tarde** |
 | Entrega de la versión equivalente | domingo 6 de diciembre de 2026, 23:59 h |
 
 Quien no presentó el primer parcial, o quien obtenga aquí una calificación mayor, tendrá esta tarea-examen como
 sustituto de esa calificación.
+
+## Versión equivalente (entrega el 6 de diciembre)
+
+Para quienes la solicitaron. Cuaderno: [`Tarea_Examen_V2.ipynb`](Tarea_Examen_V2.ipynb), que se publica el **martes 1
+de diciembre por la tarde**. En Colab:
+<https://colab.research.google.com/github/benjov/Econometria-I-2026/blob/main/Tarea_Examen/Tarea_Examen_V2.ipynb>.
+La presentación de la actividad (contenido, calificación, entrega) está en
+<https://benjov.github.io/Econometria-I-2026/tarea-examen.html>.
+
+Misma estructura y mismo puntaje (T1 a T5, P1 a P5, bitácora obligatoria), pero con otras preguntas, otros parámetros y
+otras muestras. Cubre hasta truncamiento y censura (Notas, caps. 1 a 8); el Tobit aparece sólo en la parte teórica. Se
+entrega igual que la primera versión, con dos cambios: asunto `Tarea-examen (versión equivalente) Econometría I –
+Apellido Nombre` y archivo `TE2_Apellido_Nombre_Cuenta.ipynb`.
 
 ## Cómo entregar
 
@@ -32,7 +46,8 @@ Envíe **un solo correo dirigido a los tres profesores**:
 Antes de enviar, compruebe que el cuaderno corre completo con *Restart & Run All* y con **su** número de cuenta.
 
 **Si no puede entregar el 22**, por el paro, por trabajo o por otra razón, escriba a los mismos tres correos a más
-tardar ese día. Recibirá una versión equivalente, con otros datos, para entregar el 6 de diciembre.
+tardar ese día. Recibirá una versión equivalente, con otros datos, que se publica el martes 1 de diciembre por la tarde
+y se entrega el 6 de diciembre. Se califica con la misma estructura y los mismos puntos que la primera.
 
 ## Contenido
 

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarea-examen, versión equivalente · Econometría I · UNAM</title>
+<meta name="description" content="Presentación de la versión equivalente de la tarea-examen de Econometría I: fechas, contenido, cómo se califica, cómo trabajarla y cómo entregarla.">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+  .partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .parte {
+    background: var(--fondo-caja); border: 1px solid var(--borde); border-radius: var(--radio);
+    padding: 1.1rem 1.2rem;
+  }
+  .parte h3 { font-size: 1.15em; margin-bottom: .6rem; display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+  .parte h3 .pts { font-family: var(--mono); font-size: .8em; color: var(--acento); white-space: nowrap; }
+  .parte ol { margin: 0; padding-left: 0; list-style: none; }
+  .parte li { margin: .35rem 0; line-height: 1.45; font-size: .94em; }
+  .parte li b { font-family: var(--mono); font-weight: 600; margin-right: .25rem; }
+  .parte li .cap { color: var(--tinta-suave); font-size: .88em; }
+  .nuevo {
+    font-family: var(--sans); font-size: .68em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--acento); border: 1px solid currentColor; border-radius: 999px; padding: .01rem .4rem; margin-left: .3rem;
+    white-space: nowrap;
+  }
+
+  .cuatro { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-top: 1rem; }
+  .paso {
+    border: 1px solid var(--borde); border-top: 3px solid var(--azul); border-radius: var(--radio);
+    background: var(--fondo-caja); padding: .9rem 1rem;
+  }
+  .paso.p2 { border-top-color: var(--naranja); }
+  .paso.p3 { border-top-color: var(--violeta); }
+  .paso.p4 { border-top-color: var(--tinta-suave); border-top-style: dashed; }
+  .paso .n { font-family: var(--mono); font-size: 1.6em; font-weight: 600; color: var(--tinta); line-height: 1; }
+  .paso .n small { font-size: .5em; color: var(--tinta-suave); font-weight: 400; margin-left: .2rem; }
+  .paso h4 { margin: .35rem 0 .35rem; font-size: 1em; }
+  .paso p { font-size: .9em; color: var(--tinta-media); line-height: 1.45; margin: 0; }
+
+  .pasos { counter-reset: paso; list-style: none; padding: 0; margin: 1rem 0 0; }
+  .pasos li {
+    counter-increment: paso; position: relative; padding: .2rem 0 .9rem 2.6rem; line-height: 1.5;
+  }
+  .pasos li::before {
+    content: counter(paso); position: absolute; left: 0; top: .1rem;
+    width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--mono); font-size: .9em; font-weight: 600;
+    border: 1px solid var(--borde-firme); color: var(--tinta);
+  }
+  code.bloque {
+    display: block; font-family: var(--mono); font-size: .88em; background: var(--fondo-alt);
+    border-radius: var(--radio); padding: .55rem .8rem; margin: .45rem 0 0; overflow-x: auto; white-space: pre;
+  }
+  .botones-ligas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+  .botones-ligas a.boton { text-decoration: none; width: auto; flex: 0 0 auto; display: inline-flex; align-items: center; padding-left: 1.1rem; padding-right: 1.1rem; }
+</style>
+</head>
+<body>
+
+<div class="envoltura">
+
+  <header class="encabezado">
+    <div class="marbete">Evaluación · sustituye al segundo parcial · 15 %</div>
+    <h1>Tarea-examen: versión equivalente</h1>
+    <p class="entrada">
+      Es la versión equivalente de la tarea-examen de noviembre, para quienes la solicitaron. Tiene la
+      <strong>misma estructura y el mismo puntaje</strong> que la primera, pero no es la misma tarea con
+      otros números: cambian las preguntas teóricas, cambia lo que se pide en cada práctica y cambian sus
+      parámetros y sus muestras, que dependen de su número de cuenta. Cubre el curso hasta
+      <strong>truncamiento y censura</strong> (Notas de Clase, caps. 1 a 8).
+    </p>
+
+    <div class="ficha">
+      <div>
+        <span class="k">Publicación</span>
+        <span class="v">Martes 1 de diciembre<em>Por la tarde, en el repositorio</em></span>
+      </div>
+      <div>
+        <span class="k">Entrega</span>
+        <span class="v">Domingo 6 de diciembre<em>23:59 h, por correo</em></span>
+      </div>
+      <div>
+        <span class="k">Para quién</span>
+        <span class="v">Quienes la solicitaron<em>Quien ya entregó no hace nada más</em></span>
+      </div>
+      <div>
+        <span class="k">Alcance</span>
+        <span class="v">Notas, caps. 1 a 8<em>El Tobit, sólo en la teoría</em></span>
+      </div>
+      <div>
+        <span class="k">Archivo</span>
+        <span class="v"><code>Tarea_Examen_V2.ipynb</code><em>Carpeta <code>Tarea_Examen/</code></em></span>
+      </div>
+    </div>
+
+    <div class="botones-ligas">
+      <a class="boton" href="https://colab.research.google.com/github/benjov/Econometria-I-2026/blob/main/Tarea_Examen/Tarea_Examen_V2.ipynb">Abrir en Colab</a>
+      <a class="boton secundario" href="https://github.com/benjov/Econometria-I-2026/blob/main/Tarea_Examen/Tarea_Examen_V2.ipynb">Ver el cuaderno en GitHub</a>
+      <a class="boton secundario" href="https://github.com/benjov/Econometria-I-2026/tree/main/Tarea_Examen">Carpeta e instrucciones</a>
+    </div>
+    <p class="control-nota" style="margin-top:.6rem">Las ligas al cuaderno funcionan a partir del martes 1 de diciembre por la tarde.</p>
+  </header>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Qué contiene</h2>
+    <p class="entrada">
+      Cien puntos: cincuenta de teoría y cincuenta de práctica, más una bitácora obligatoria de uso de IA.
+      Las marcas <span class="nuevo">nuevo</span> señalan lo que no estaba en la primera versión.
+    </p>
+
+    <div class="partes">
+      <article class="parte">
+        <h3>I. Teoría <span class="pts">50 pts</span></h3>
+        <ol>
+          <li><b>T1</b> Variable omitida, <strong>error de medición</strong> y DAG con un mediador <span class="nuevo">nuevo</span> <span class="cap">· caps. 1–2</span></li>
+          <li><b>T2</b> Un instrumento débil y casi exógeno <span class="cap">· cap. 3</span></li>
+          <li><b>T3</b> Datos panel: la matriz intragrupos, la estructura de efectos aleatorios y θ <span class="nuevo">nuevo</span> <span class="cap">· cap. 5</span></li>
+          <li><b>T4</b> <strong>Tobit</strong> y la descomposición de McDonald y Moffitt; momios del logit multinomial; logit ordenado <span class="nuevo">nuevo</span> <span class="cap">· caps. 7–8</span></li>
+          <li><b>T5</b> Auditoría de una respuesta escrita por un asistente de IA <span class="nuevo">nuevo</span></li>
+        </ol>
+      </article>
+      <article class="parte">
+        <h3>II. Práctica <span class="pts">50 pts</span></h3>
+        <ol>
+          <li><b>P1</b> Nerlove (1963): homogeneidad en precios y economías de escala que cambian con el tamaño <span class="nuevo">nuevo</span> <span class="cap">· Clase_01</span></li>
+          <li><b>P2</b> Dos instrumentos, uno inválido: 2SLS y la prueba de Sargan <span class="nuevo">nuevo</span> <span class="cap">· Clase_02</span></li>
+          <li><b>P3</b> El premio salarial del matrimonio: agrupada, aleatorios, fijos, primeras diferencias y Mundlak <span class="nuevo">nuevo</span> <span class="cap">· Clase_04</span></li>
+          <li><b>P4</b> Escuela, casa o trabajo con otra categoría base, y un error de código que no protesta <span class="nuevo">nuevo</span> <span class="cap">· Clase_06</span></li>
+          <li><b>P5</b> Hijos nacidos vivos con Poisson y la matriz sándwich a mano <span class="nuevo">nuevo</span> <span class="cap">· Clase_08</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Cómo se califica</h2>
+    <p class="entrada">
+      Cada pregunta teórica vale 10 puntos, repartidos por inciso en el propio cuaderno. Cada pregunta práctica vale
+      10 puntos en cuatro partes, y <strong>todas cuentan</strong>:
+    </p>
+
+    <div class="cuatro">
+      <div class="paso">
+        <div class="n">2<small>pts</small></div>
+        <h4>Predicción</h4>
+        <p>Antes de correr nada, qué espera y por qué. Se califica el razonamiento, no el acierto: una predicción
+          equivocada y bien razonada vale los dos puntos.</p>
+      </div>
+      <div class="paso p2">
+        <div class="n">4<small>pts</small></div>
+        <h4>Resultado</h4>
+        <p>Los números, obtenidos con su código y su muestra. Se comparan con la clave personal de su número de
+          cuenta.</p>
+      </div>
+      <div class="paso p3">
+        <div class="n">2<small>pts</small></div>
+        <h4>Lectura</h4>
+        <p>Qué significan, en unidades y en palabras, y si coinciden con su predicción. Si no coinciden, explicar
+          por qué también se califica bien.</p>
+      </div>
+      <div class="paso p4">
+        <div class="n">2<small>pts</small></div>
+        <h4>Verificación</h4>
+        <p>Una comprobación independiente: una identidad que debe cumplirse, un cálculo a mano o un contraste con
+          un resultado conocido. Cada pregunta dice cuál.</p>
+      </div>
+    </div>
+
+    <div class="glosa aviso" style="margin-top:1.2rem">
+      <h4>Bitácora de uso de IA: obligatoria</h4>
+      Usar IA no resta puntos; <strong>omitir la bitácora resta 5</strong>. Una bitácora genérica («la usé para
+      revisar») cuenta como omitida. Si un resultado no corresponde a su número de cuenta, se le pedirá la corrida
+      con el suyo antes de calificar.
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Cómo trabajarla</h2>
+    <ol class="pasos">
+      <li>Abra <code>Tarea_Examen/Tarea_Examen_V2.ipynb</code> en Jupyter, dentro de su copia actualizada del
+        repositorio, o en Colab con el botón de arriba. En Colab, corra primero:
+        <code class="bloque">!pip install linearmodels</code></li>
+      <li>Escriba su <strong>número de cuenta</strong> (nueve dígitos, entre comillas) en la primera celda de código
+        y corra todo con <em>Restart &amp; Run All</em>. Sus parámetros y sus muestras dependen de su cuenta: sus
+        cifras son sólo suyas.</li>
+      <li>Responda en las celdas marcadas <strong>Respuesta</strong>. Escriba cada predicción <em>antes</em> de
+        correr el código de esa pregunta, y no la cambie después.</li>
+      <li>Las derivaciones pueden ir en LaTeX dentro de la celda o a mano, en un PDF adjunto; indique en la celda
+        dónde está cada una.</li>
+      <li>Antes de enviar, vuelva a correr todo con <em>Restart &amp; Run All</em> y con su número de cuenta.</li>
+    </ol>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Cómo entregar</h2>
+    <div class="tabla-caja">
+      <table>
+        <tbody>
+          <tr><td><strong>Para</strong></td><td>Un solo correo a los tres profesores: <code>benjov@ciencias.unam.mx</code>,
+            <code>jesicatapia@gmail.com</code> y <code>omarxalpha@gmail.com</code></td></tr>
+          <tr><td><strong>Asunto</strong></td><td><code>Tarea-examen (versión equivalente) Econometría I – Apellido Nombre</code></td></tr>
+          <tr><td><strong>Archivo</strong></td><td>El cuaderno <strong>ejecutado</strong>, con el nombre <code>TE2_Apellido_Nombre_Cuenta.ipynb</code></td></tr>
+          <tr><td><strong>Opcional</strong></td><td>Un PDF con las derivaciones hechas a mano</td></tr>
+          <tr><td><strong>Fecha límite</strong></td><td>Domingo 6 de diciembre de 2026, 23:59 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="control-nota" style="margin-top:.9rem">
+      Quien no presentó el primer parcial, o quien obtenga aquí una calificación mayor, tendrá esta tarea-examen
+      como sustituto de esa calificación.
+    </p>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Sobre el uso de inteligencia artificial</h2>
+    <p class="entrada">
+      Está permitido, y la tarea está diseñada para que, aun usándola, usted aprenda. Un asistente puede escribir el
+      código, pero el número sólo sale de <em>su</em> corrida. La predicción exige que usted piense antes de ver el
+      resultado, y la verificación, que desconfíe de él: son justo las dos cosas que un asistente no puede hacer por
+      usted. En P4 hay código escrito por un asistente que corre sin errores y da un resultado equivocado. Encontrar
+      por qué es parte de la pregunta.
+    </p>
+    <div class="glosa">
+      <h4>Una buena forma de usarla</h4>
+      Pídale que le <strong>explique</strong> un paso, no que le dé la respuesta. Y antes de aceptar cualquier cifra,
+      compruébela con la verificación que pide la pregunta.
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Para prepararse</h2>
+    <div class="rejilla-tarjetas">
+      <a class="tarjeta" href="repaso.html">
+        <div class="cabeza"><span class="u">Unidades 1 a 3</span><span>Notas, caps. 1 a 7</span></div>
+        <h3>Clase de repaso</h3>
+        <p>Fórmulas clave, simuladores y preguntas de autoevaluación de todo lo que cubre la tarea, excepto el Tobit.</p>
+        <div class="pie">Mapa del curso · errores frecuentes</div>
+      </a>
+      <a class="tarjeta t-naranja" href="https://github.com/benjov/Econometria-I-2026/tree/main/Clase_10_TruncamientoYCensura">
+        <div class="cabeza"><span class="u">Unidad 3</span><span>Notas, cap. 8</span></div>
+        <h3>Truncamiento y censura</h3>
+        <p>El cuaderno con el Tobit y la regresión truncada, y las tres esperanzas del capítulo 8, para T4(a) y T5.</p>
+        <div class="pie">Clase_10_TruncamientoYCensura</div>
+      </a>
+      <a class="tarjeta t-violeta" href="https://github.com/benjov/Econometria-I-2026/blob/main/Notas/Notas-Econometria-UNAM.pdf">
+        <div class="cabeza"><span class="u">Referencia</span><span>Caps. 1 a 8</span></div>
+        <h3>Notas de Clase</h3>
+        <p>Las derivaciones de T1 a T4 siguen la notación y los resultados de las notas; los cuadernos
+          <code>Clase_01</code> a <code>Clase_08</code> tienen todas las técnicas de la práctica.</p>
+        <div class="pie">PDF en el repositorio</div>
+      </a>
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Y después: el proyecto final</h2>
+    <p class="entrada">
+      En equipos de 2 a 3 personas, con los métodos vistos hasta truncamiento y censura. Entrega el
+      <strong>domingo 20 de diciembre</strong>. La guía, la rúbrica (100 puntos en cinco rubros) y la plantilla de
+      repositorio están en
+      <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final"><code>Proyecto_Final/</code></a>.
+    </p>
+  </section>
+
+  <footer class="pie-sitio">
+    <p>
+      <strong>Econometría I</strong> · Facultad de Ciencias, UNAM · semestre 2027-I<br>
+      Benjamín Oliva · Jésica Tapia · Omar Alfaro
+    </p>
+  </footer>
+
+</div>
+
+<script src="assets/lab.js"></script>
+<script>
+  Lab.iniciar(null);
+</script>
+</body>
+</html>
