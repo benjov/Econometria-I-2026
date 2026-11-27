@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto final · Econometría I · UNAM</title>
+<meta name="description" content="Proyecto final de Econometría I: alcance, qué se entrega, requisitos, rúbrica de 100 puntos, uso de IA, ideas y forma de entrega.">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+  .rubros { display: grid; gap: .7rem; margin-top: 1rem; }
+  details.rubro {
+    background: var(--fondo-caja); border: 1px solid var(--borde); border-left: 4px solid var(--azul);
+    border-radius: var(--radio); padding: .2rem 1.1rem;
+  }
+  details.rubro.r2 { border-left-color: var(--naranja); }
+  details.rubro.r3 { border-left-color: var(--violeta); }
+  details.rubro.r4 { border-left-color: var(--tinta-suave); border-left-style: dashed; }
+  details.rubro.r5 { border-left-color: var(--borde-firme); border-left-style: dotted; }
+  details.rubro summary {
+    cursor: pointer; list-style: none; display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .9rem;
+    align-items: baseline; padding: .75rem 0;
+  }
+  details.rubro summary::-webkit-details-marker { display: none; }
+  details.rubro summary .pts { font-family: var(--mono); font-size: 1.5em; font-weight: 600; color: var(--tinta); line-height: 1; }
+  details.rubro summary .pts small { font-size: .45em; color: var(--tinta-suave); font-weight: 400; margin-left: .15rem; }
+  details.rubro summary h3 { font-size: 1.08em; margin: 0 0 .2rem; }
+  details.rubro summary p { margin: 0; font-size: .92em; color: var(--tinta-media); line-height: 1.45; }
+  details.rubro summary .abrir { font-family: var(--sans); font-size: .78em; color: var(--tinta-suave); white-space: nowrap; }
+  details.rubro[open] summary .abrir::after { content: " ▲"; }
+  details.rubro:not([open]) summary .abrir::after { content: " ▼"; }
+  details.rubro .tabla-caja { margin: .2rem 0 1rem; }
+  details.rubro td:first-child { white-space: nowrap; font-weight: 600; }
+  details.rubro td:nth-child(2) { font-family: var(--mono); white-space: nowrap; }
+  details.rubro .nota { font-size: .9em; color: var(--tinta-media); margin: 0 0 1rem; }
+
+  .barra-pesos { display: flex; height: 2.1rem; border-radius: var(--radio); overflow: hidden; margin: 1.2rem 0 .4rem; border: 1px solid var(--borde); }
+  .barra-pesos span {
+    display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: .78em;
+    font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden;
+  }
+  .barra-pesos .b1 { flex: 30; background: var(--azul); }
+  .barra-pesos .b2 { flex: 25; background: var(--naranja); }
+  .barra-pesos .b3 { flex: 20; background: var(--violeta); }
+  .barra-pesos .b4 { flex: 15; background: var(--tinta-suave); }
+  .barra-pesos .b5 { flex: 10; background: var(--borde-firme); color: var(--tinta); }
+
+  .requisitos { counter-reset: req; list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .7rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .requisitos li {
+    counter-increment: req; position: relative; background: var(--fondo-caja); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: .85rem 1rem .85rem 3rem; font-size: .93em; line-height: 1.5; color: var(--tinta-media);
+  }
+  .requisitos li strong { color: var(--tinta); }
+  .requisitos li::before {
+    content: counter(req); position: absolute; left: .9rem; top: .8rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: grid; place-items: center; font-family: var(--mono); font-size: .85em; font-weight: 600;
+    border: 1px solid var(--borde-firme); color: var(--tinta);
+  }
+  code.bloque {
+    display: block; font-family: var(--mono); font-size: .86em; background: var(--fondo-alt);
+    border-radius: var(--radio); padding: .7rem .9rem; margin: .6rem 0 0; overflow-x: auto; white-space: pre; line-height: 1.5;
+  }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; align-items: start; }
+  .botones-ligas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+  .botones-ligas a.boton { text-decoration: none; width: auto; flex: 0 0 auto; display: inline-flex; align-items: center; padding-left: 1.1rem; padding-right: 1.1rem; }
+</style>
+</head>
+<body>
+
+<div class="envoltura">
+
+  <header class="encabezado">
+    <div class="marbete">Evaluación · 40 % · en equipo</div>
+    <h1>Proyecto final</h1>
+    <p class="entrada">
+      Aquí se juntan las dos mitades del curso: una <strong>pregunta econométrica</strong> que exige elegir un estimador
+      y defender una identificación, y un <strong>producto de código</strong> que otra persona debe poder ejecutar y
+      verificar. Se resuelve con los métodos vistos en el semestre, hasta truncamiento y censura.
+    </p>
+
+    <div class="ficha">
+      <div>
+        <span class="k">Equipos</span>
+        <span class="v">2 a 3 personas<em>Una calificación por equipo</em></span>
+      </div>
+      <div>
+        <span class="k">Entrega</span>
+        <span class="v">Domingo 20 de diciembre<em>23:59 h, por correo</em></span>
+      </div>
+      <div>
+        <span class="k">Qué se entrega</span>
+        <span class="v">Un repositorio<em>Que se clona y corre desde cero</em></span>
+      </div>
+      <div>
+        <span class="k">Alcance</span>
+        <span class="v">Notas, caps. 1 a 8<em>Hasta truncamiento y censura</em></span>
+      </div>
+      <div>
+        <span class="k">Calificación</span>
+        <span class="v">100 puntos<em>Cinco rubros, más descuentos</em></span>
+      </div>
+    </div>
+
+    <div class="botones-ligas">
+      <a class="boton" href="https://github.com/benjov/Econometria-I-2026/blob/main/Proyecto_Final/RUBRICA.md">Rúbrica completa</a>
+      <a class="boton secundario" href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final/plantilla">Plantilla de repositorio</a>
+      <a class="boton secundario" href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final">Guía en GitHub</a>
+    </div>
+  </header>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Alcance: lo que se vio en el semestre</h2>
+    <p class="entrada">
+      El proyecto debe resolverse con alguno de estos métodos o con una combinación de ellos. Selección de muestra
+      (Heckman), duración, diferencia en diferencias y control sintético <strong>no son necesarios</strong>. Quien
+      quiera usarlos puede hacerlo con las notas y los cuadernos de consulta, y se le evaluará con el mismo rigor.
+    </p>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Bloque</th><th>Métodos</th><th>Notas</th><th>Cuadernos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Modelo lineal</strong></td><td>MCO, MCG, errores robustos y agrupados</td><td>caps. 1–2, 4</td><td><code>Clase_01</code></td></tr>
+          <tr><td><strong>Endogeneidad</strong></td><td>Variables instrumentales, 2SLS, primera etapa, Hausman, Sargan</td><td>cap. 3</td><td><code>Clase_02</code></td></tr>
+          <tr><td><strong>Sistemas</strong></td><td>SUR, 2SLS y 3SLS de sistemas</td><td>cap. 4</td><td><code>Clase_03</code></td></tr>
+          <tr><td><strong>Datos panel</strong></td><td>Agrupada, intragrupos, primeras diferencias, efectos aleatorios, Hausman</td><td>cap. 5</td><td><code>Clase_04</code></td></tr>
+          <tr><td><strong>Máxima verosimilitud</strong></td><td>Elección binaria, multinomial y ordenada; modelos de conteo</td><td>caps. 6–7</td><td><code>Clase_05</code> a <code>Clase_08</code></td></tr>
+          <tr><td><strong><em>y</em> limitada</strong></td><td>Regresión truncada, Tobit, modelo de dos partes</td><td>cap. 8</td><td><code>Clase_10</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Qué se entrega</h2>
+    <div class="dos">
+      <div>
+        <p class="entrada" style="margin-bottom:.6rem">
+          Un <strong>repositorio</strong>, no un archivo suelto, con esta estructura. Está lista para copiar en la
+          plantilla:
+        </p>
+<code class="bloque">proyecto-nombre-del-equipo/
+├── README.md         pregunta, datos, cómo reproducirlo
+├── requirements.txt  versiones EXACTAS (==, no >=)
+├── .gitignore
+├── datos/            los datos, o el código que los descarga
+├── codigo/           cuadernos y módulos
+└── resultados/       cuadros y figuras que el código genera</code>
+      </div>
+      <div>
+        <p class="entrada" style="margin-bottom:.6rem">Para empezar, desde su copia del repositorio del curso:</p>
+<code class="bloque">cp -r Proyecto_Final/plantilla ~/proyecto-mi-equipo
+cd ~/proyecto-mi-equipo &amp;&amp; git init</code>
+        <p class="control-nota" style="margin-top:.7rem">
+          El <code>README.md</code> de la plantilla trae las secciones que se piden: pregunta, datos, modelo,
+          identificación, resultados, verificación, cómo reproducir, declaración de IA, contribuciones y referencias.
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem">Requisitos de contenido</h3>
+    <ol class="requisitos">
+      <li><strong>Una pregunta empírica, no un tema.</strong> «¿Afecta la escolaridad materna la probabilidad de
+        asistencia escolar de los hijos?» es una pregunta; «educación en México» no lo es.</li>
+      <li><strong>Una ficha de especificación</strong> (la de <code>Clase_15/01</code>): datos, unidad de observación,
+        modelo, estimador, errores estándar y qué se reporta. La idea es escribirla antes de programar.</li>
+      <li><strong>Una estrategia de identificación defendida.</strong> Qué supuesto hace creíble la interpretación
+        causal y qué lo pondría en duda. Si el trabajo es descriptivo, se dice y no se usa lenguaje causal.</li>
+      <li><strong>Al menos una verificación independiente</strong> (<code>Clase_15/04</code>): un número publicado,
+        dos implementaciones que coinciden o una identidad comprobada. Hay que decir en el texto cuál se hizo.</li>
+      <li><strong>La lista de verificación de reproducibilidad</strong> (<code>Clase_15/05</code>), recorrida y
+        entregada marcada.</li>
+      <li><strong>La declaración del uso de IA y la sección de contribuciones:</strong> en qué se usó la IA y qué hizo
+        cada integrante.</li>
+    </ol>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Rúbrica: 100 puntos</h2>
+    <p class="entrada">
+      Cinco rubros, cada uno calificado en cuatro niveles. Abra cada rubro para ver la descripción de cada nivel.
+    </p>
+
+    <div class="barra-pesos" aria-hidden="true">
+      <span class="b1">Identificación 30</span><span class="b2">Ejecución 25</span><span class="b3">Verificación 20</span><span class="b4">Reprod. 15</span><span class="b5">Com. 10</span>
+    </div>
+
+    <div class="rubros">
+      <details class="rubro">
+        <summary>
+          <span class="pts">30<small>pts</small></span>
+          <div><h3>1. Pregunta e identificación</h3><p>¿Qué se quiere saber, y por qué los datos permiten contestarlo?</p></div>
+          <span class="abrir">niveles</span>
+        </summary>
+        <div class="tabla-caja"><table><tbody>
+          <tr><td>Sobresaliente</td><td>26–30</td><td>Pregunta concreta y contestable con los datos. El supuesto de identificación está enunciado con las variables del problema (no basta «suponemos exogeneidad»): se explica qué lo violaría en este contexto y se ofrece evidencia a favor, como la primera etapa, efectos fijos contra aleatorios, sobreidentificación o un DAG con las rutas cerradas.</td></tr>
+          <tr><td>Suficiente</td><td>18–25</td><td>Pregunta clara y supuesto enunciado, pero la discusión es genérica o le falta evidencia, o la amenaza principal se menciona sin discutirse.</td></tr>
+          <tr><td>Insuficiente</td><td>8–17</td><td>Un tema más que una pregunta, o el supuesto se da por hecho. Lenguaje causal que el diseño no sostiene.</td></tr>
+          <tr><td>Ausente</td><td>0–7</td><td>No hay pregunta empírica identificable ni estrategia de identificación.</td></tr>
+        </tbody></table></div>
+        <p class="nota">Un trabajo <strong>descriptivo bien declarado</strong> puede alcanzar el nivel sobresaliente: se evalúa que la afirmación coincida con lo que el diseño permite.</p>
+      </details>
+
+      <details class="rubro r2">
+        <summary>
+          <span class="pts">25<small>pts</small></span>
+          <div><h3>2. Ejecución econométrica</h3><p>¿El estimador, los errores estándar y los efectos reportados corresponden al problema?</p></div>
+          <span class="abrir">niveles</span>
+        </summary>
+        <div class="tabla-caja"><table><tbody>
+          <tr><td>Sobresaliente</td><td>22–25</td><td>El estimador corresponde a la variable dependiente y al problema de identificación, y se justifica frente a la alternativa obvia. Errores estándar al nivel correcto, y se dice por qué. Efectos marginales bien definidos (AME o MEM, y cuál). Están las pruebas pertinentes.</td></tr>
+          <tr><td>Suficiente</td><td>15–21</td><td>Estimador adecuado, pero falta una pieza: errores clásicos donde van robustos o agrupados, coeficientes de un modelo no lineal leídos como efectos marginales, o una prueba de diagnóstico que el problema pedía.</td></tr>
+          <tr><td>Insuficiente</td><td>6–14</td><td>El estimador no corresponde al problema, o hay errores de especificación que cambian la conclusión: constante omitida, variables categóricas tratadas como continuas, faltantes recodificados.</td></tr>
+          <tr><td>Ausente</td><td>0–5</td><td>No hay estimación, o los resultados no salen del código entregado.</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="rubro r3">
+        <summary>
+          <span class="pts">20<small>pts</small></span>
+          <div><h3>3. Verificación</h3><p>¿Cómo sabemos que los números son correctos?</p></div>
+          <span class="abrir">niveles</span>
+        </summary>
+        <div class="tabla-caja"><table><tbody>
+          <tr><td>Sobresaliente</td><td>17–20</td><td>Hecha, documentada en el README y en el código, y con algo que decir: qué tan cerca quedó y qué se concluye si no coincide exactamente. Idealmente combina dos tipos de verificación.</td></tr>
+          <tr><td>Suficiente</td><td>11–16</td><td>Hay una verificación válida, pero sólo se afirma («coincide con el artículo») sin mostrar cifras, o se verifica una parte secundaria del análisis.</td></tr>
+          <tr><td>Insuficiente</td><td>4–10</td><td>La verificación no es independiente: el mismo código corrido dos veces, o el resultado comparado consigo mismo.</td></tr>
+          <tr><td>Ausente</td><td>0–3</td><td>No hay verificación.</td></tr>
+        </tbody></table></div>
+        <p class="nota"><strong>Sin verificación, este rubro no pasa de 3 puntos</strong>, por bueno que sea el resto. Un resultado modesto que se comprobó vale más que uno espectacular que no se puede comprobar.</p>
+      </details>
+
+      <details class="rubro r4">
+        <summary>
+          <span class="pts">15<small>pts</small></span>
+          <div><h3>4. Reproducibilidad</h3><p>¿Otra persona obtiene los mismos números sin pedir ayuda?</p></div>
+          <span class="abrir">niveles</span>
+        </summary>
+        <div class="tabla-caja"><table><tbody>
+          <tr><td>Sobresaliente</td><td>13–15</td><td>Corre de principio a fin sin ajustes. Versiones exactas en <code>requirements.txt</code>, datos incluidos o descargados por código, semilla fija, rutas relativas, y los cuadros y figuras se regeneran en <code>resultados/</code>.</td></tr>
+          <tr><td>Suficiente</td><td>9–12</td><td>Corre con un ajuste menor y evidente, o alguna cifra del texto no se regenera desde el código.</td></tr>
+          <tr><td>Insuficiente</td><td>4–8</td><td>Requiere varias intervenciones para correr, o depende de archivos que no están en el repositorio ni se descargan.</td></tr>
+          <tr><td>Ausente</td><td>0–3</td><td>No corre, o no se entregó repositorio.</td></tr>
+        </tbody></table></div>
+        <p class="nota">Los profesores clonarán el repositorio en una máquina limpia y lo correrán en el orden que indique el README.</p>
+      </details>
+
+      <details class="rubro r5">
+        <summary>
+          <span class="pts">10<small>pts</small></span>
+          <div><h3>5. Comunicación</h3><p>¿Se pasa de la tabla de regresión a una afirmación empírica con su incertidumbre?</p></div>
+          <span class="abrir">niveles</span>
+        </summary>
+        <div class="tabla-caja"><table><tbody>
+          <tr><td>Sobresaliente</td><td>9–10</td><td>Dos o tres afirmaciones empíricas, cada una con su magnitud, sus unidades y su margen de error, traducidas al lenguaje del problema. Cuadros y figuras legibles. Se distingue lo que muestra el análisis de lo que cree el equipo.</td></tr>
+          <tr><td>Suficiente</td><td>6–8</td><td>Conclusiones correctas, pero se quedan en «el coeficiente es 0.08 y significativo», o las figuras no se explican.</td></tr>
+          <tr><td>Insuficiente</td><td>3–5</td><td>Las conclusiones no se siguen de las salidas, o se confunde significancia estadística con importancia económica.</td></tr>
+          <tr><td>Ausente</td><td>0–2</td><td>No hay conclusiones, o contradicen los resultados.</td></tr>
+        </tbody></table></div>
+      </details>
+    </div>
+
+    <h3 style="margin-top:2rem">Descuentos por requisitos de entrega</h3>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Falta</th><th class="num">Descuento</th></tr></thead>
+        <tbody>
+          <tr><td>Ficha de especificación</td><td class="num">−5</td></tr>
+          <tr><td>Lista de verificación de reproducibilidad, recorrida y adjunta</td><td class="num">−5</td></tr>
+          <tr><td>Declaración del uso de IA en el README</td><td class="num">−5</td></tr>
+          <tr><td>Sección de contribuciones: qué hizo cada integrante</td><td class="num">−5</td></tr>
+          <tr><td>Cada referencia que no existe o cada cifra del texto que no sale del código</td><td class="num">−5 c/u</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Sobre el uso de inteligencia artificial</h2>
+    <p class="entrada">Está permitido y se espera, con tres condiciones:</p>
+    <ol class="requisitos">
+      <li><strong>Se declara</strong>, junto con aquello en que se usó: escribir código, depurar, redactar o buscar
+        referencias.</li>
+      <li><strong>Cada integrante puede explicar cada línea.</strong> Los profesores podrán pedirle a cualquiera, por
+        correo o en una llamada breve, que explique una parte concreta del código o de la interpretación.</li>
+      <li><strong>Ningún número ni referencia sale de un modelo generativo.</strong> Los números salen de correr código
+        sobre datos, y ninguna referencia se cita sin haberla abierto.</li>
+    </ol>
+    <div class="glosa" style="margin-top:1.1rem">
+      <h4>Lo que no está permitido</h4>
+      No se puede entregar como propio un trabajo cuyo razonamiento econométrico —la elección del estimador, la
+      defensa de la identificación, la interpretación— no sea del equipo. Ahí está el contenido del curso; el código es
+      el vehículo. La calificación es la misma para todo el equipo, salvo que las contribuciones o la explicación
+      solicitada muestren que alguien no participó.
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Ideas de punto de partida</h2>
+    <p class="entrada">
+      Extensiones de los cuadernos del curso, todas dentro de lo visto. La ENIGH, la ENOE, la ENADID y la ENCOVI
+      tienen datos con estas estructuras.
+    </p>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Idea</th><th>Base</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td>Economías de escala con otros datos de costos; MCG con otra forma de heterocedasticidad</td><td><code>Clase_01</code></td><td>caps. 2, 4</td></tr>
+          <tr><td>Rendimientos de la escolaridad con un instrumento distinto; diagnóstico de instrumentos débiles</td><td><code>Clase_02</code></td><td>cap. 3</td></tr>
+          <tr><td>SUR con regresores distintos por ecuación: demanda de varios bienes, inversión por sector</td><td><code>Clase_03</code></td><td>cap. 4</td></tr>
+          <tr><td>Premio salarial (sindical, por matrimonio, por sector) con efectos fijos y Hausman</td><td><code>Clase_04</code></td><td>cap. 5</td></tr>
+          <tr><td>Participación laboral u otra decisión binaria; AME de logit frente a probit</td><td><code>Clase_05</code></td><td>cap. 7</td></tr>
+          <tr><td>Elección de ocupación, de transporte o de nivel educativo con logit multinomial u ordenado</td><td><code>Clase_06</code>, <code>07</code></td><td>cap. 7</td></tr>
+          <tr><td>Conteos (visitas al médico, patentes, hijos) con Poisson y diagnóstico de sobredispersión</td><td><code>Clase_08</code></td><td>cap. 7</td></tr>
+          <tr><td>Gasto con masa en cero: Tobit frente al modelo de dos partes; regresión truncada</td><td><code>Clase_10</code></td><td>cap. 8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="regla">
+
+  <section class="seccion">
+    <h2>Cómo entregar</h2>
+    <div class="tabla-caja">
+      <table>
+        <tbody>
+          <tr><td><strong>Para</strong></td><td>Un solo correo <strong>por equipo</strong> a los tres profesores: <code>benjov@ciencias.unam.mx</code>,
+            <code>jesicatapia@gmail.com</code> y <code>omarxalpha@gmail.com</code></td></tr>
+          <tr><td><strong>Asunto</strong></td><td><code>Proyecto final Econometría I – Apellido1, Apellido2, Apellido3</code></td></tr>
+          <tr><td><strong>Contenido</strong></td><td>Nombres y números de cuenta de los integrantes, y la <strong>liga al repositorio público</strong> en GitHub</td></tr>
+          <tr><td><strong>Sin GitHub</strong></td><td>Un <code>.zip</code> del repositorio con la misma estructura</td></tr>
+          <tr><td><strong>Fecha límite</strong></td><td>Domingo 20 de diciembre de 2026, 23:59 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="glosa aviso" style="margin-top:1.1rem">
+      <h4>Antes de enviar</h4>
+      Clonen su propio repositorio en otra carpeta y córranlo desde cero. Es la misma prueba que haremos nosotros.
+    </div>
+  </section>
+
+  <footer class="pie-sitio">
+    <p>
+      <strong>Econometría I</strong> · Facultad de Ciencias, UNAM · semestre 2027-I<br>
+      Benjamín Oliva · Jésica Tapia · Omar Alfaro · Guía y rúbrica en
+      <a href="https://github.com/benjov/Econometria-I-2026/tree/main/Proyecto_Final"><code>Proyecto_Final/</code></a>
+    </p>
+  </footer>
+
+</div>
+
+<script src="assets/lab.js"></script>
+<script>
+  Lab.iniciar(null);
+</script>
+</body>
+</html>

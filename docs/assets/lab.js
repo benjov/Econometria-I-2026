@@ -1073,6 +1073,7 @@ const Lab = (() => {
   const PAGINAS = [
     { href: 'repaso.html',         titulo: 'Clase de repaso',  corto: 'Repaso', raiz: true },
     { href: 'tarea-examen.html',   titulo: 'Tarea-examen',     corto: 'Tarea',  raiz: true },
+    { href: 'proyecto.html',       titulo: 'Proyecto final',   corto: 'Proyecto', raiz: true },
     { href: 'mco.html',            titulo: 'MCO',              corto: 'MCO' },
     { href: 'colisionador.html',   titulo: 'DAG y sesgos',     corto: 'DAG' },
     { href: 'instrumentos.html',   titulo: 'Instrumentos',     corto: 'VI' },

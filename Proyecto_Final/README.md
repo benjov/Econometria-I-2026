@@ -2,7 +2,8 @@
 
 Equipos de 2 a 3 personas · **40 % de la calificación** ·
 Entrega: **domingo 20 de diciembre de 2026, 23:59 h** ·
-[Rúbrica detallada](RUBRICA.md)
+[Rúbrica detallada](RUBRICA.md) ·
+[Página del proyecto](https://benjov.github.io/Econometria-I-2026/proyecto.html)
 
 El proyecto es donde se juntan las dos mitades del curso: una pregunta econométrica
 que exige elegir un estimador y defender una identificación, y un producto de código
