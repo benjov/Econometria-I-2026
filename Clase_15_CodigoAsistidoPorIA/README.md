@@ -38,7 +38,7 @@ constantemente, pero el contenido es propio de esta carpeta.
 | 14 en adelante | — | [`Proyecto_Final/`](../Proyecto_Final/), en la raíz del repositorio | 4.e |
 
 Las semanas son orientativas y se ajustan al avance real del curso. En el semestre 2027-I el curso
-llega hasta truncamiento y censura, así que diferencia en diferencias no se ve en clase; las dos
+llega hasta truncamiento, censura y selección de muestra, así que diferencia en diferencias no se ve en clase; las dos
 actividades que usan Card y Krueger (1994) se pueden hacer igual, porque el estimador 2×2 es una
 regresión por MCO con una interacción, y conviene hacerlas **antes del proyecto final**, cuya rúbrica
 exige verificación y reproducibilidad.

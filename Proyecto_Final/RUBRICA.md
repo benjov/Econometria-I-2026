@@ -4,8 +4,9 @@
 Equipos de 2 a 3 personas · **40 % de la calificación del curso** ·
 Entrega: **domingo 20 de diciembre de 2026, 23:59 h**
 
-El proyecto se resuelve con los métodos vistos en el semestre, **hasta truncamiento y
-censura** (Notas de Clase, caps. 1 a 8; ver el alcance en la [guía](README.md)). Se
+El proyecto se resuelve con los métodos vistos en el semestre, **hasta truncamiento, censura
+y selección de muestra** (Notas de Clase, caps. 1 a 8, con Heckman; ver el alcance en la
+[guía](README.md)). Se
 califica sobre **100 puntos** en cinco rubros. Los requisitos de la
 [guía del proyecto](README.md) que no aparecen como rubro (ficha de especificación,
 lista de reproducibilidad, declaración del uso de IA) se exigen como **requisitos de
@@ -43,7 +44,7 @@ se evalúa es que la afirmación coincida con lo que el diseño permite, no que 
 
 | Nivel | Puntos | Descripción |
 |---|:--:|---|
-| Sobresaliente | 22–25 | El estimador corresponde a la naturaleza de la variable dependiente y al problema de identificación (VI si hay endogeneidad, panel si hay heterogeneidad no observada, logit/probit si es binaria, multinomial u ordenado si es categórica, Poisson si es de conteo, Tobit o regresión truncada si está censurada o truncada) y se justifica frente a la alternativa obvia. Los errores estándar están al nivel correcto (robustos, agrupados al nivel de la asignación) y se dice por qué. En modelos no lineales se reportan efectos marginales bien definidos (AME o MEM, y cuál). Se incluyen las pruebas pertinentes: F de instrumentos excluidos, Hausman, sobredispersión, sobreidentificación, según el caso. |
+| Sobresaliente | 22–25 | El estimador corresponde a la naturaleza de la variable dependiente y al problema de identificación (VI si hay endogeneidad, panel si hay heterogeneidad no observada, logit/probit si es binaria, multinomial u ordenado si es categórica, Poisson si es de conteo, Tobit o regresión truncada si está censurada o truncada, Heckman si sólo se observa para una submuestra seleccionada, con una restricción de exclusión defendida) y se justifica frente a la alternativa obvia. Los errores estándar están al nivel correcto (robustos, agrupados al nivel de la asignación) y se dice por qué. En modelos no lineales se reportan efectos marginales bien definidos (AME o MEM, y cuál). Se incluyen las pruebas pertinentes: F de instrumentos excluidos, Hausman, sobredispersión, sobreidentificación, ρ = 0 en Heckman, según el caso. |
 | Suficiente | 15–21 | El estimador es adecuado, pero falta una pieza: errores estándar clásicos donde corresponden robustos o agrupados, coeficientes de un modelo no lineal interpretados como efectos marginales, o una prueba de diagnóstico que el problema pedía. |
 | Insuficiente | 6–14 | El estimador no corresponde al problema (MCO sobre una variable endógena sin discutirlo, modelo lineal de probabilidad sin reconocer sus limitaciones), o hay errores de especificación que cambian la conclusión: constante omitida, variables categóricas tratadas como continuas, faltantes recodificados. |
 | Ausente | 0–5 | No hay estimación, o los resultados no salen del código entregado. |

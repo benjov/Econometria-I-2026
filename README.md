@@ -290,9 +290,9 @@ noviembre puede pedir una versión equivalente, que se publica el martes 1 de di
 pendientes son los quizzes de Python de la sección «Clases Prácticas con Python» y el ejercicio de
 la Clase 01. Las Notas de Clase incluyen ejercicios al final de cada capítulo.
 
-**Alcance del semestre.** Por el ajuste de calendario, el curso llega hasta **truncamiento y
-censura** (Notas, caps. 1 a 8, sin la corrección de Heckman). Selección de muestra, duración,
-diferencia en diferencias y control sintético (`Clase_09`, `11`, `12` y `13`) quedan como material de
+**Alcance del semestre.** Por el ajuste de calendario, el curso llega hasta **truncamiento,
+censura y selección de muestra** (Notas, caps. 1 a 8, con la corrección de Heckman). Duración,
+diferencia en diferencias y control sintético (`Clase_11`, `12` y `13`) quedan como material de
 consulta. El proyecto final, con su guía, su [rúbrica](Proyecto_Final/RUBRICA.md) y la plantilla de
 repositorio, está en [`Proyecto_Final/`](Proyecto_Final/) y debe resolverse con los métodos vistos.
 

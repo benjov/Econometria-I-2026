@@ -75,7 +75,7 @@
     <p class="entrada">
       Aquí se juntan las dos mitades del curso: una <strong>pregunta econométrica</strong> que exige elegir un estimador
       y defender una identificación, y un <strong>producto de código</strong> que otra persona debe poder ejecutar y
-      verificar. Se resuelve con los métodos vistos en el semestre, hasta truncamiento y censura.
+      verificar. Se resuelve con los métodos vistos en el semestre, hasta truncamiento, censura y selección de muestra (Heckman).
     </p>
 
     <div class="ficha">
@@ -93,7 +93,7 @@
       </div>
       <div>
         <span class="k">Alcance</span>
-        <span class="v">Notas, caps. 1 a 8<em>Hasta truncamiento y censura</em></span>
+        <span class="v">Notas, caps. 1 a 8<em>Truncamiento, censura y Heckman</em></span>
       </div>
       <div>
         <span class="k">Calificación</span>
@@ -113,8 +113,8 @@
   <section class="seccion">
     <h2>Alcance: lo que se vio en el semestre</h2>
     <p class="entrada">
-      El proyecto debe resolverse con alguno de estos métodos o con una combinación de ellos. Selección de muestra
-      (Heckman), duración, diferencia en diferencias y control sintético <strong>no son necesarios</strong>. Quien
+      El proyecto debe resolverse con alguno de estos métodos o con una combinación de ellos. Duración, diferencia
+      en diferencias y control sintético <strong>no son necesarios</strong>. Quien
       quiera usarlos puede hacerlo con las notas y los cuadernos de consulta, y se le evaluará con el mismo rigor.
     </p>
     <div class="tabla-caja">
@@ -126,7 +126,8 @@
           <tr><td><strong>Sistemas</strong></td><td>SUR, 2SLS y 3SLS de sistemas</td><td>cap. 4</td><td><code>Clase_03</code></td></tr>
           <tr><td><strong>Datos panel</strong></td><td>Agrupada, intragrupos, primeras diferencias, efectos aleatorios, Hausman</td><td>cap. 5</td><td><code>Clase_04</code></td></tr>
           <tr><td><strong>Máxima verosimilitud</strong></td><td>Elección binaria, multinomial y ordenada; modelos de conteo</td><td>caps. 6–7</td><td><code>Clase_05</code> a <code>Clase_08</code></td></tr>
-          <tr><td><strong><em>y</em> limitada</strong></td><td>Regresión truncada, Tobit, modelo de dos partes</td><td>cap. 8</td><td><code>Clase_10</code></td></tr>
+          <tr><td><strong>Truncamiento y censura</strong></td><td>Regresión truncada, Tobit (tres esperanzas, McDonald-Moffitt), modelo de dos partes</td><td>cap. 8</td><td><code>Clase_10</code></td></tr>
+          <tr><td><strong>Selección de muestra</strong></td><td>Heckman en dos etapas y por MV, restricción de exclusión, prueba de ρ = 0</td><td>cap. 8</td><td><code>Clase_09</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -213,7 +214,7 @@ cd ~/proyecto-mi-equipo &amp;&amp; git init</code>
           <span class="abrir">niveles</span>
         </summary>
         <div class="tabla-caja"><table><tbody>
-          <tr><td>Sobresaliente</td><td>22–25</td><td>El estimador corresponde a la variable dependiente y al problema de identificación, y se justifica frente a la alternativa obvia. Errores estándar al nivel correcto, y se dice por qué. Efectos marginales bien definidos (AME o MEM, y cuál). Están las pruebas pertinentes.</td></tr>
+          <tr><td>Sobresaliente</td><td>22–25</td><td>El estimador corresponde a la variable dependiente y al problema de identificación, y se justifica frente a la alternativa obvia. Errores estándar al nivel correcto, y se dice por qué. Efectos marginales bien definidos (AME o MEM, y cuál). Están las pruebas pertinentes; en Heckman, la restricción de exclusión defendida y la prueba de ρ = 0.</td></tr>
           <tr><td>Suficiente</td><td>15–21</td><td>Estimador adecuado, pero falta una pieza: errores clásicos donde van robustos o agrupados, coeficientes de un modelo no lineal leídos como efectos marginales, o una prueba de diagnóstico que el problema pedía.</td></tr>
           <tr><td>Insuficiente</td><td>6–14</td><td>El estimador no corresponde al problema, o hay errores de especificación que cambian la conclusión: constante omitida, variables categóricas tratadas como continuas, faltantes recodificados.</td></tr>
           <tr><td>Ausente</td><td>0–5</td><td>No hay estimación, o los resultados no salen del código entregado.</td></tr>
@@ -322,6 +323,8 @@ cd ~/proyecto-mi-equipo &amp;&amp; git init</code>
           <tr><td>Elección de ocupación, de transporte o de nivel educativo con logit multinomial u ordenado</td><td><code>Clase_06</code>, <code>07</code></td><td>cap. 7</td></tr>
           <tr><td>Conteos (visitas al médico, patentes, hijos) con Poisson y diagnóstico de sobredispersión</td><td><code>Clase_08</code></td><td>cap. 7</td></tr>
           <tr><td>Gasto con masa en cero: Tobit frente al modelo de dos partes; regresión truncada</td><td><code>Clase_10</code></td><td>cap. 8</td></tr>
+          <tr><td>Muestra truncada por diseño (sólo hogares con ingreso sobre un umbral, sólo empresas que reportan): regresión truncada frente a MCO</td><td><code>Clase_10</code></td><td>cap. 8</td></tr>
+          <tr><td>Salario de quien trabaja (mujeres, jóvenes, migrantes) con Heckman; defensa de la restricción de exclusión y comparación con MCO</td><td><code>Clase_09</code></td><td>cap. 8</td></tr>
         </tbody>
       </table>
     </div>

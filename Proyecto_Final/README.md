@@ -11,9 +11,9 @@ que otra persona debe poder ejecutar y verificar.
 
 ## Alcance: lo que se vio en el semestre
 
-Por el ajuste de calendario de noviembre, el curso llega **hasta truncamiento y
-censura** (Notas de Clase, caps. 1 a 8, sin la corrección de Heckman). El proyecto
-debe resolverse con alguno de estos métodos, o con una combinación de ellos:
+Por el ajuste de calendario de noviembre, el curso llega **hasta truncamiento, censura y
+selección de muestra** (Notas de Clase, caps. 1 a 8, con la corrección de Heckman). El
+proyecto debe resolverse con alguno de estos métodos, o con una combinación de ellos:
 
 | Bloque | Métodos | Notas | Cuadernos |
 |---|---|:--:|---|
@@ -22,13 +22,13 @@ debe resolverse con alguno de estos métodos, o con una combinación de ellos:
 | Sistemas | SUR, 2SLS y 3SLS de sistemas | cap. 4 | `Clase_03` |
 | Datos panel | Pool, intragrupos, primeras diferencias, efectos aleatorios, Hausman | cap. 5 | `Clase_04` |
 | Máxima verosimilitud | Elección binaria, multinomial, ordenada; modelos de conteo | caps. 6–7 | `Clase_05` a `Clase_08` |
-| *y* limitada | Regresión truncada, Tobit, modelo de dos partes | cap. 8 | `Clase_10` |
+| Truncamiento y censura | Regresión truncada, Tobit (tres esperanzas, McDonald-Moffitt), modelo de dos partes | cap. 8 | `Clase_10` |
+| Selección de muestra | Heckman en dos etapas y por MV, restricción de exclusión, prueba de ρ = 0 | cap. 8 | `Clase_09` |
 
-Los temas que el temario incluye y no alcanzaremos a ver —selección de muestra
-(Heckman), duración, diferencia en diferencias y control sintético— **no son
-necesarios para el proyecto**. Si un equipo quiere usar alguno, puede hacerlo con el
-material de las notas y los cuadernos (`Clase_09`, `11`, `12` y `13`), pero se le
-evaluará con el mismo rigor que a los temas vistos.
+Los temas que el temario incluye y no alcanzaremos a ver —duración, diferencia en
+diferencias y control sintético— **no son necesarios para el proyecto**. Si un equipo
+quiere usar alguno, puede hacerlo con el material de las notas y los cuadernos
+(`Clase_11`, `12` y `13`), pero se le evaluará con el mismo rigor que a los temas vistos.
 
 ## Qué se entrega
 
@@ -119,6 +119,8 @@ Extensiones de los cuadernos del curso, todas dentro de lo visto:
 | Elección de ocupación, de modo de transporte o de nivel educativo con logit multinomial u ordenado | `Clase_06`, `07` | cap. 7 |
 | Conteos (visitas al médico, patentes, hijos) con Poisson y diagnóstico de sobredispersión | `Clase_08` | cap. 7 |
 | Gasto con masa en cero: Tobit frente al modelo de dos partes; regresión truncada | `Clase_10` | cap. 8 |
+| Muestra truncada por diseño (sólo hogares con ingreso sobre un umbral, sólo empresas que reportan): regresión truncada frente a MCO | `Clase_10` | cap. 8 |
+| Salario de quien trabaja (mujeres, jóvenes, migrantes) con Heckman; defensa de la restricción de exclusión y comparación con MCO | `Clase_09` | cap. 8 |
 
 Las encuestas mexicanas (ENIGH, ENOE, ENADID, ENCOVI) dan datos con estas
 estructuras; un buen proyecto puede incorporarse al material del curso.
