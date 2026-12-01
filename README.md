@@ -183,6 +183,9 @@ al mismo nivel que `Tarea_Examen/`.
 | Taller_08_Pandas_Agrupar_y_Comparar | [Abrir en Colab]https://colab.research.google.com/drive/1ENZ8p3S6n6Q2x0yvVX2nFXD_KRLZbhji?usp=sharing|
 | Quiz Repaso General | [Resolver Quiz](https://laboratoriodeiaparanosotras.my.canva.site/quiz-interactivo-de-econometr-a-i) |
 | Notebook repaso |[Resolver Quiz] https://colab.research.google.com/drive/1QCZH3RYr_xa8_ijKdPHOwEeNEtaotf3x?usp=sharing |
+| Guía de apoyo para trabajo final |[Guía interactiva] (https://laboratoriodeiaparanosotras.my.canva.site/actividad-interactiva-de-interpretaci-n-econom-trica|
+| Guía de apoyo para trabajo final |[PDF con guía por técnica] https://drive.google.com/file/d/1SQ2caZ75DUuiDuJDn02nGSTs1CvE6WMO/view?usp=sharing)|
+ 
 ## Clases: Ejercicios y aplicaciones con Python
 ### Profesor Omar Alfaro
 ---
